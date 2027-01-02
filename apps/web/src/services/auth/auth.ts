@@ -33,17 +33,17 @@ export interface RefreshTokenPayload extends TokenPayload {
 }
 
 export function signAccessToken(payload: TokenPayload) {
-  return jwt.sign(payload, ACCESS_SECRET, { expiresIn: "10m" }); // Reduced to 10m
+  return jwt.sign(payload, ACCESS_SECRET, { algorithm: "HS256", expiresIn: "10m" }); // Reduced to 10m
 }
 
 export function signRefreshToken(payload: RefreshTokenPayload) {
   // 7 days but we verify against DB existence
-  return jwt.sign(payload, REFRESH_SECRET, { expiresIn: "7d" });
+  return jwt.sign(payload, REFRESH_SECRET, { algorithm: "HS256", expiresIn: "7d" });
 }
 
 export function verifyAccessToken(token: string): TokenPayload {
   try {
-    return jwt.verify(token, ACCESS_SECRET) as TokenPayload;
+    return jwt.verify(token, ACCESS_SECRET, { algorithms: ["HS256"] }) as TokenPayload;
   } catch (error) {
     throw new Error("Invalid Access Token");
   }
@@ -51,7 +51,7 @@ export function verifyAccessToken(token: string): TokenPayload {
 
 export function verifyRefreshToken(token: string): RefreshTokenPayload {
   try {
-    return jwt.verify(token, REFRESH_SECRET) as RefreshTokenPayload;
+    return jwt.verify(token, REFRESH_SECRET, { algorithms: ["HS256"] }) as RefreshTokenPayload;
   } catch (error) {
     throw new Error("Invalid Refresh Token");
   }

@@ -3,9 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "workspaces": [
-    "apps/*",
-    "packages/*",
-    "services/*"
+    "apps/*"
   ],
   "scripts": {
     "dev": "npm run dev --workspace=apps/web",
@@ -28,7 +26,7 @@
     "test:edge": "tsx infra/scripts/test-edge.ts",
     "migrate": "prisma migrate dev",
     "migrate:deploy": "prisma migrate deploy",
-    "migrate:dry-run": "prisma migrate deploy --dry-run",
+    "migrate:dry-run": "prisma validate --schema=prisma/schema.prisma",
     "studio": "prisma studio",
     "cleanup:sessions": "tsx infra/scripts/cleanup-sessions.ts",
     "docker:build": "cd infra/docker && docker build -t aegis-ai .",
@@ -44,7 +42,7 @@
     "@aws-sdk/s3-request-presigner": "^3.983.0",
     "@azure/storage-blob": "^12.15.0",
     "@google-cloud/storage": "^7.19.0",
-    "@lancedb/lancedb": "^0.23.0",
+    "@lancedb/lancedb": "^0.24.1",
     "@langchain/community": "0.2.0",
     "@langchain/core": "0.3.58",
     "@langchain/openai": "^0.2.0",

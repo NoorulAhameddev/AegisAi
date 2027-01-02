@@ -138,6 +138,7 @@ export default async function RootLayout({
           const payload: any = jwt.verify(
             token,
             process.env.JWT_ACCESS_SECRET!,
+            { algorithms: ["HS256"] },
           );
           const user = await prisma.user.findUnique({
             where: { id: payload.userId },
