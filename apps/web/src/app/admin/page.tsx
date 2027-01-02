@@ -21,7 +21,9 @@ async function verifyAdmin() {
   if (!token) redirect("/login");
 
   try {
-    const payload = jwt.verify(token.value, process.env.JWT_ACCESS_SECRET!) as {
+    const payload = jwt.verify(token.value, process.env.JWT_ACCESS_SECRET!, {
+      algorithms: ["HS256"],
+    }) as {
       userId: string;
       role: string;
     };

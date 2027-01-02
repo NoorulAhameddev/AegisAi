@@ -98,7 +98,7 @@ export async function middleware(req: NextRequest) {
 
     if (path.startsWith("/admin")) {
       try {
-        const payload = jwt.verify(token, env.JWT_ACCESS_SECRET) as JWTPayload;
+        const payload = jwt.verify(token, env.JWT_ACCESS_SECRET, { algorithms: ["HS256"] }) as JWTPayload;
         if (!isAdminRole(payload.role)) {
           const url = req.nextUrl.clone();
           url.pathname = "/dashboard";
@@ -191,7 +191,7 @@ export async function middleware(req: NextRequest) {
 
     // Verify JWT signature and expiration
     try {
-      const payload = jwt.verify(token, env.JWT_ACCESS_SECRET) as JWTPayload;
+      const payload = jwt.verify(token, env.JWT_ACCESS_SECRET, { algorithms: ["HS256"] }) as JWTPayload;
 
       if (path.startsWith("/api/admin") && !isAdminRole(payload.role)) {
         logger.security("Forbidden admin API access attempt", {

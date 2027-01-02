@@ -3,9 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "workspaces": [
-    "apps/*",
-    "packages/*",
-    "services/*"
+    "apps/*"
   ],
   "scripts": {
     "dev": "npm run dev --workspace=apps/web",
@@ -18,7 +16,7 @@
     "worker:websocket": "tsx apps/web/src/workers/websocket.worker.ts",
     "worker:video-summary": "tsx apps/web/src/workers/video-summary.worker.ts",
     "lint": "npm run lint --workspaces --if-present",
-    "audit:ci": "npx audit-ci --config ./audit-ci.json",
+    "audit:ci": "audit-ci --config ./audit-ci.json",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css}\"",
     "clean": "node -e \"const fs=require('fs'); const rm=p=>fs.rmSync(p,{recursive:true,force:true}); ['apps/web/.next','out','dist','build','coverage','logs','data/lancedb','.turbo'].forEach(rm); if(fs.existsSync('uploads')){for(const f of fs.readdirSync('uploads')){if(f!=='.gitkeep')rm('uploads/'+f);}}\"",
     "test": "npm run test --workspaces --if-present",
@@ -28,7 +26,7 @@
     "test:edge": "tsx infra/scripts/test-edge.ts",
     "migrate": "prisma migrate dev",
     "migrate:deploy": "prisma migrate deploy",
-    "migrate:dry-run": "prisma migrate deploy --dry-run",
+    "migrate:dry-run": "prisma validate --schema=prisma/schema.prisma",
     "studio": "prisma studio",
     "cleanup:sessions": "tsx infra/scripts/cleanup-sessions.ts",
     "docker:build": "cd infra/docker && docker build -t aegis-ai .",
@@ -44,7 +42,7 @@
     "@aws-sdk/s3-request-presigner": "^3.983.0",
     "@azure/storage-blob": "^12.15.0",
     "@google-cloud/storage": "^7.19.0",
-    "@lancedb/lancedb": "^0.23.0",
+    "@lancedb/lancedb": "^0.24.1",
     "@langchain/community": "0.2.0",
     "@langchain/core": "0.3.58",
     "@langchain/openai": "^0.2.0",
@@ -63,8 +61,6 @@
     "clsx": "^2.1.1",
     "docx": "^9.0.0",
     "duck-duck-scrape": "^2.2.7",
-    "force": "^0.0.3",
-    "googlethis": "^1.8.0",
     "ioredis": "^5.8.2",
     "isomorphic-dompurify": "^3.0.0",
     "jsonwebtoken": "^9.0.3",
@@ -99,7 +95,9 @@
     "zod": "3.23.8"
   },
   "overrides": {
-    "apache-arrow": "18.1.0"
+    "apache-arrow": "18.1.0",
+    "tar": "^8.2.5",
+    "parse5": "^8.1.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

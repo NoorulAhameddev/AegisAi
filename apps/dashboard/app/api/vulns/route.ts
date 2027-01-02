@@ -21,7 +21,7 @@ export async function GET(req: Request) {
       });
     const data = JSON.parse(raw);
     // Try to collect counts from common npm audit schemas
-    let counts = { critical: 0, high: 0, moderate: 0, low: 0 };
+    const counts = { critical: 0, high: 0, moderate: 0, low: 0 };
     const top = [];
     if (data.vulnerabilities) {
       for (const [pkg, info] of Object.entries(data.vulnerabilities)) {

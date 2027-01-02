@@ -43,9 +43,9 @@ export async function GET(req: Request) {
         if (j.status === "succeeded") success++;
         else if (j.status === "failed") failed++;
         else if (j.status === "queued") queued++;
-      } catch (e) {}
+      } catch (e) { /* ignore */ }
     }
-  } catch (e) {}
+  } catch (e) { /* ignore */ }
 
   // last audit timestamp
   let lastAudit = null;
@@ -59,7 +59,7 @@ export async function GET(req: Request) {
         lastAudit = parsed.metadata.generated;
       else lastAudit = parsed.auditReportVersion ? Date.now() : null;
     }
-  } catch (e) {}
+  } catch (e) { /* ignore */ }
 
   return NextResponse.json({
     branch,

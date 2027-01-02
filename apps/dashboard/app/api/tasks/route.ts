@@ -33,6 +33,6 @@ export async function POST(req: Request) {
       title: saved.title,
       priority: saved.priority,
     });
-  } catch (e) {}
+  } catch (e) { /* ignore */ }
   return NextResponse.json(saved);
 }

@@ -18,7 +18,7 @@ async function listJobs(){
   const jobs = [];
   for(const f of files){
     if(!f.endsWith('.json')) continue;
-    try{ jobs.push(JSON.parse(await fs.readFile(path.join(jobsDir,f),'utf8'))); }catch(e){}
+    try{ jobs.push(JSON.parse(await fs.readFile(path.join(jobsDir,f),'utf8'))); }catch(e){ /* ignore */ }
   }
   return jobs;
 }
@@ -32,7 +32,7 @@ async function createJob(body){
     // if a package is provided, validate it; allow missing in tests or manual jobs
     if(pkg && typeof pkg !== 'string') throw new Error('invalid package');
     // simple npm package name safe check
-    if(pkg && !/^[a-z0-9@\-\/_.]+$/i.test(pkg)) throw new Error('invalid package name');
+    if(pkg && !/^[a-z0-9@\-/_.]+$/i.test(pkg)) throw new Error('invalid package name');
     // load approved list
     let approved = [];
     try{
@@ -58,7 +58,7 @@ async function createJob(body){
   await fs.writeFile(path.join(jobsDir, id + '.json'), JSON.stringify(job,null,2),'utf8');
   await fs.writeFile(path.join(jobsDir, id + '.log'), `Job ${id} created\n`,'utf8');
   // log activity about job creation
-  try{ await activity.logActivity({ kind: 'job.create', jobId: id, type: job.type, meta: body }); }catch(e){}
+  try{ await activity.logActivity({ kind: 'job.create', jobId: id, type: job.type, meta: body }); }catch(e){ /* ignore */ }
   return job;
 }
 

@@ -12,7 +12,7 @@ function tailLog(id, onData){
     const initial = fs.readFileSync(file,'utf8');
     if(initial) onData(initial);
     pos = stat.size;
-  }catch(e){}
+  }catch(e){ /* ignore */ }
 
   const iv = setInterval(()=>{
     try{
@@ -27,10 +27,10 @@ function tailLog(id, onData){
           pos = stat.size;
           onData(tail);
         }finally{
-          try{ fs.closeSync(fd); }catch(e){}
+          try{ fs.closeSync(fd); }catch(e){ /* ignore */ }
         }
       }
-    }catch(e){}
+    }catch(e){ /* ignore */ }
   }, 100);
   // also watch for file changes for more immediate notifications
   let watcher = null;
@@ -48,16 +48,16 @@ function tailLog(id, onData){
               const tail = buf.toString('utf8');
               pos = stat.size;
               onData(tail);
-            }finally{ try{ fs.closeSync(fd); }catch(e){} }
+            }finally{ try{ fs.closeSync(fd); }catch(e){ /* ignore */ } }
           }
-        }catch(e){}
+        }catch(e){ /* ignore */ }
       }
     });
   }catch(e){ watcher = null; }
 
   return ()=>{
-    try{ clearInterval(iv); }catch(e){}
-    try{ if(watcher) watcher.close(); }catch(e){}
+    try{ clearInterval(iv); }catch(e){ /* ignore */ }
+    try{ if(watcher) watcher.close(); }catch(e){ /* ignore */ }
   };
 }
 
