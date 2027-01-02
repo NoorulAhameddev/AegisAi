@@ -63,8 +63,6 @@
     "clsx": "^2.1.1",
     "docx": "^9.0.0",
     "duck-duck-scrape": "^2.2.7",
-    "force": "^0.0.3",
-    "googlethis": "^1.8.0",
     "ioredis": "^5.8.2",
     "isomorphic-dompurify": "^3.0.0",
     "jsonwebtoken": "^9.0.3",
@@ -99,7 +97,9 @@
     "zod": "3.23.8"
   },
   "overrides": {
-    "apache-arrow": "18.1.0"
+    "apache-arrow": "18.1.0",
+    "tar": "^8.2.5",
+    "parse5": "^8.1.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

@@ -276,12 +276,7 @@ const handler = async (req: NextRequest) => {
       await finalizeTokenUsage(accumulatedResponse.length);
     });
 
-    const StreamClass =
-      typeof ReadableStream !== "undefined"
-        ? ReadableStream
-        : (require("stream/web").ReadableStream as typeof ReadableStream);
-
-    const stream = new StreamClass({
+    const stream = new ReadableStream({
       async start(controller) {
         const startTime = Date.now();
 

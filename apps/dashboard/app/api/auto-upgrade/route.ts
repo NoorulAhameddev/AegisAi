@@ -88,10 +88,10 @@ export async function GET(req: Request) {
               package: pkg,
               version: wanted,
             });
-          } catch (e) {}
+          } catch (e) { /* ignore */ }
         }
       }
-      if (!counts.hasOwnProperty(diff)) counts[diff] = 0;
+      if (!Object.prototype.hasOwnProperty.call(counts, diff)) counts[diff] = 0;
       counts[diff]++;
     }
 

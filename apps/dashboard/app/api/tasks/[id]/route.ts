@@ -20,7 +20,7 @@ export async function PUT(
       taskId: id,
       patch: body,
     });
-  } catch (e) {}
+  } catch (e) { /* ignore */ }
   return NextResponse.json(updated);
 }
 
@@ -36,6 +36,6 @@ export async function DELETE(
     return NextResponse.json({ error: "not found" }, { status: 404 });
   try {
     await activity.logActivity({ kind: "task.delete", taskId: id });
-  } catch (e) {}
+  } catch (e) { /* ignore */ }
   return NextResponse.json(removed);
 }

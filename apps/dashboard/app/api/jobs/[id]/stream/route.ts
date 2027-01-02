@@ -7,7 +7,7 @@ import { requireAuth, unauthorizedResponse } from "@/lib/auth";
 const jobsDir = path.join(process.cwd(), ".dashboard", "jobs");
 
 function isValidJobId(id: string): boolean {
-  return /^[a-zA-Z0-9\-]+$/.test(id);
+  return /^[a-zA-Z0-9-]+$/.test(id);
 }
 
 export async function GET(
@@ -36,7 +36,7 @@ export async function GET(
       const stop = tailLog(id, (chunk) => {
         try {
           send(chunk);
-        } catch (e) {}
+        } catch (e) { /* ignore */ }
       });
       // Handle abort signal from request
       if (request.signal) {

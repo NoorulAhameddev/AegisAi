@@ -87,6 +87,17 @@
         ],
         "severity": "high",
         "rationale": "All outgoing HTTP requests in the application layer are guarded by custom socket-level SSRF validation agent (createSafeHttpAgent) that inspects socket IP before transmitting headers, neutralizing client redirect and parsing exploits."
+      },
+      {
+        "package": "domutils",
+        "advisories": [
+          "GHSA-42h4-gpjh-8xhf",
+          "GHSA-67qx-9g9r-35qr"
+        ],
+        "severity": "high",
+        "added": "2027-01-02",
+        "reviewBy": "2027-04-02",
+        "rationale": "Transitive via cheerio@1.2.0 (latest), which pins domutils ^3.2.2; fix is domutils 4.1.0. Verified 2027-01-02 that forcing domutils ^4.1.0 via npm overrides breaks cheerio at runtime (css-select adapter.isTag is not a function), so the override was reverted. Advisories are DoS via crafted deeply-nested HTML/feed documents parsed by cheerio in web search/ingestion paths. Remove this exemption when cheerio ships domutils 4 support; re-check at reviewBy or earlier on any cheerio release."
       }
     ]
   }

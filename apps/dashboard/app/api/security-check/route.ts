@@ -70,7 +70,7 @@ export async function GET(req: Request) {
         kind: "security-check.error",
         error: String(e),
       });
-    } catch (_) {}
+    } catch (_) { /* ignore */ }
     return NextResponse.json(
       {
         passed: false,
