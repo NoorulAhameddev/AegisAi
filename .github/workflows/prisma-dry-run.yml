@@ -29,6 +29,7 @@ jobs:
           --health-retries=5
     env:
       DATABASE_URL: postgresql://postgres:postgrespassword@localhost:5432/aegis_migrate_test?schema=public
+      DIRECT_URL: postgresql://postgres:postgrespassword@localhost:5432/aegis_migrate_test?schema=public
     steps:
       - uses: actions/checkout@v4
       - name: Setup Node
